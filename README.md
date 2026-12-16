@@ -89,9 +89,7 @@ https://kshamabhat30.github.io/FinTrack/
 
 ## AI Assistance
 
-ChatGPT was used to assist with project planning, HTML
-structure, CSS styling, JavaScript implementation,
-documentation and explanations.
+AI was used to assist with guidance, documentation, debugging, choosing styling and color palette, responsive design improvements and explanations.
 
 ## Future Enhancements
 
