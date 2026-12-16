@@ -77,7 +77,7 @@ displays their percentage of total expenditure.
 
 ### Dark Mode
 
-![Dark Mode](screenshots/dark-mode.png)
+![Dark Mode](screenshots/darkmode.png)
 
 ### Mobile View
 
