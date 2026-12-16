@@ -1,5 +1,3 @@
-
-// Get HTML elements
 const form = document.getElementById("transaction-form");
 const description = document.getElementById("description");
 const amount = document.getElementById("amount");
@@ -13,12 +11,10 @@ const errorMessage = document.getElementById("error-message");
 const successMessage = document.getElementById("success-message");
 const themeBtn = document.getElementById("theme-btn");
 
-// Load saved transactions
 let transactions = JSON.parse(
     localStorage.getItem("fintrack-transactions") || "[]"
 );
 
-// Categories for income and expenses
 const categories = {
     income: [
         "Salary",
@@ -39,7 +35,6 @@ const categories = {
     ]
 };
 
-// Format amount in Indian Rupees
 const formatMoney = (value) => {
     return value.toLocaleString("en-IN", {
         style: "currency",
@@ -47,7 +42,6 @@ const formatMoney = (value) => {
     });
 };
 
-// Set today's local date
 function setToday() {
     const today = new Date();
     const year = today.getFullYear();
@@ -57,7 +51,6 @@ function setToday() {
     date.value = `${year}-${month}-${day}`;
 }
 
-// Update category options based on transaction type
 function updateCategories() {
     category.innerHTML = '<option value="">Select category</option>';
 
@@ -71,7 +64,6 @@ function updateCategories() {
 
 type.addEventListener("change", updateCategories);
 
-// Save transactions to localStorage
 function saveTransactions() {
     localStorage.setItem(
         "fintrack-transactions",
@@ -79,7 +71,6 @@ function saveTransactions() {
     );
 }
 
-// Add a transaction
 form.addEventListener("submit", (event) => {
     event.preventDefault();
 
@@ -89,14 +80,12 @@ form.addEventListener("submit", (event) => {
     const desc = description.value.trim();
     const value = Number(amount.value);
 
-    // Validate empty fields
     if (!desc || !amount.value || !type.value ||
         !category.value || !date.value) {
         errorMessage.textContent = "Please fill in all fields.";
         return;
     }
 
-    // Validate amount
     if (!Number.isFinite(value) || value <= 0) {
         errorMessage.textContent = "Amount must be a positive number.";
         return;
@@ -107,7 +96,6 @@ form.addEventListener("submit", (event) => {
         return;
     }
 
-    // Create transaction object
     const transaction = {
         id: Date.now(),
         description: desc,
@@ -121,7 +109,6 @@ form.addEventListener("submit", (event) => {
 
     saveTransactions();
 
-    // Show newly added transaction
     filter.value = "all";
     updateUI();
 
@@ -136,7 +123,6 @@ form.addEventListener("submit", (event) => {
     }, 3000);
 });
 
-// Calculate and display financial summary
 function updateSummary() {
     const income = transactions
         .filter((t) => t.type === "income")
@@ -162,7 +148,6 @@ function updateSummary() {
         balance < 0 ? "var(--red)" : "var(--primary)";
 }
 
-// Display transaction history
 function renderTransactions() {
     transactionList.innerHTML = "";
 
@@ -175,7 +160,6 @@ function renderTransactions() {
     document.getElementById("transaction-count").textContent =
         `${filteredTransactions.length} transaction(s)`;
 
-    // Empty state
     if (filteredTransactions.length === 0) {
         transactionList.innerHTML = `
             <div class="empty-state">
@@ -187,14 +171,12 @@ function renderTransactions() {
         return;
     }
 
-    // Show latest transactions first
     const sortedTransactions = [...filteredTransactions].sort(
         (a, b) => b.date.localeCompare(a.date) || b.id - a.id
     );
 
     sortedTransactions.forEach((transaction) => {
 
-        // Object destructuring
         const { id, description, amount, type, category, date } =
             transaction;
 
@@ -232,7 +214,6 @@ function renderTransactions() {
     });
 }
 
-// Delete transaction
 function deleteTransaction(id) {
     const confirmed = confirm("Delete this transaction?");
 
@@ -244,10 +225,8 @@ function deleteTransaction(id) {
     updateUI();
 }
 
-// Filter transaction history
 filter.addEventListener("change", renderTransactions);
 
-// Generate category-wise expense chart
 function renderChart() {
     const chart = document.getElementById("category-chart");
     chart.innerHTML = "";
@@ -270,7 +249,6 @@ function renderChart() {
         return;
     }
 
-    // Group expenses by category
     const grouped = {};
 
     expenses.forEach((t) => {
@@ -312,7 +290,6 @@ function renderChart() {
         });
 }
 
-// Dark and light mode
 function updateThemeButton() {
     themeBtn.textContent = document.body.classList.contains("dark")
         ? "☀️ Light Mode"
@@ -335,7 +312,6 @@ themeBtn.addEventListener("click", () => {
     updateThemeButton();
 });
 
-// Export transactions as CSV
 document.getElementById("export-btn").addEventListener("click", () => {
 
     if (transactions.length === 0) {
@@ -343,7 +319,6 @@ document.getElementById("export-btn").addEventListener("click", () => {
         return;
     }
 
-    // Escape CSV values safely
     const escapeCSV = (value) => {
         let text = String(value);
 
@@ -386,14 +361,12 @@ document.getElementById("export-btn").addEventListener("click", () => {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
 });
 
-// Refresh all dashboard sections
 function updateUI() {
     updateSummary();
     renderTransactions();
     renderChart();
 }
 
-// Initialize application
 setToday();
 updateCategories();
 updateThemeButton();

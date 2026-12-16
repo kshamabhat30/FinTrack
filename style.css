@@ -1,5 +1,5 @@
 
-/* Theme variables */
+
 :root {
     --bg: #f4f6fb;
     --surface: #ffffff;
@@ -26,7 +26,6 @@ body.dark {
     --shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
 }
 
-/* General styles */
 * {
     margin: 0;
     padding: 0;
@@ -55,7 +54,6 @@ button:focus-visible {
     outline-offset: 3px;
 }
 
-/* Header */
 header {
     background: #312e81;
     color: white;
@@ -93,7 +91,6 @@ header p {
     background: rgba(255, 255, 255, 0.25);
 }
 
-/* Main container */
 .container {
     max-width: 1200px;
     margin: 30px auto;
@@ -113,7 +110,6 @@ header p {
     font-size: 14px;
 }
 
-/* Summary cards */
 .summary {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -177,7 +173,6 @@ header p {
     font-weight: bold;
 }
 
-/* Dashboard layout */
 .dashboard {
     display: grid;
     grid-template-columns: 1fr 1.5fr;
@@ -255,7 +250,6 @@ input:focus, select:focus {
     margin-bottom: 10px;
 }
 
-/* Transaction history */
 .section-header {
     display: flex;
     align-items: center;
@@ -364,7 +358,6 @@ input:focus, select:focus {
     margin-bottom: 10px;
 }
 
-/* Expense chart */
 .chart-panel {
     margin-top: 25px;
 }
@@ -395,7 +388,6 @@ input:focus, select:focus {
     transition: width 0.4s ease;
 }
 
-/* Footer */
 footer {
     text-align: center;
     color: var(--muted);
@@ -403,7 +395,6 @@ footer {
     padding: 25px 15px;
 }
 
-/* Tablet */
 @media (max-width: 900px) {
     .dashboard {
         grid-template-columns: 1fr;
@@ -418,7 +409,6 @@ footer {
     }
 }
 
-/* Mobile */
 @media (max-width: 600px) {
     .summary {
         grid-template-columns: 1fr;
