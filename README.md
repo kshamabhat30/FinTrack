@@ -85,7 +85,7 @@ displays their percentage of total expenditure.
 
 ## Live Demo
 
-Add the GitHub Pages URL here after deployment.
+https://kshamabhat30.github.io/FinTrack/
 
 ## AI Assistance
 
