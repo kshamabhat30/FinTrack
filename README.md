@@ -1,5 +1,5 @@
 
-# FinTrack - Income & Expense Tracker
+# FinTrack - Income & Expense Tracker (SheBuilds-Milestone Project 1)
 
 ## Project Overview
 
